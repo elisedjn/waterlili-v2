@@ -1,0 +1,148 @@
+---
+import Icon from '@components/Icon.astro';
+import { wallpaper } from '@config/wallpaper';
+import { languageLabels, locales, type Locale } from '@i18n/config';
+import { localizedRoutes, withBase } from '@i18n/routes';
+import { siteName } from '@i18n/ui';
+import '@styles/global.css';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+
+const text = {
+  en: {
+    title: 'Wallpaper',
+    heading: 'How to download your mobile wallpaper?',
+    step1: 'You first need to',
+    step1Bold: 'download the image on your phone',
+    step1End: 'with the button below.',
+    step2: 'Then you can open it from your gallery and',
+    step2Bold: 'select "Use as wallpaper"',
+    step2End: 'in the image options.',
+    note: 'The exact steps can vary from one smartphone to another, feel free to search online for the instructions for your device.',
+    button: 'Download the wallpaper',
+  },
+  fr: {
+    title: "Fond d'écran",
+    heading: "Comment télécharger ton fond d'écran mobile ?",
+    step1: "Tu dois d'abord",
+    step1Bold: "télécharger l'image sur ton téléphone",
+    step1End: 'grâce au bouton ci-dessous.',
+    step2: "Ensuite tu peux l'ouvrir depuis ta galerie et",
+    step2Bold: 'sélectionner "Utiliser comme fond d\'écran"',
+    step2End: "dans les options de l'image.",
+    note: "La manipulation exacte peut varier d'un smartphone à l'autre, n'hésite pas à chercher sur internet les instructions précises pour ton appareil.",
+    button: "Télécharger le fond d'écran",
+  },
+  pt: {
+    title: 'Fundo de ecrã',
+    heading: 'Como descarregar o teu fundo de ecrã para telemóvel?',
+    step1: 'Primeiro, tens de',
+    step1Bold: 'descarregar a imagem para o teu telemóvel',
+    step1End: 'com o botão abaixo.',
+    step2: 'Depois, podes abri-la a partir da tua galeria e',
+    step2Bold: 'selecionar "Usar como fundo de ecrã"',
+    step2End: 'nas opções da imagem.',
+    note: 'O procedimento exato pode variar de um smartphone para outro, não hesites em procurar na internet as instruções para o teu aparelho.',
+    button: 'Descarregar o fundo de ecrã',
+  },
+}[lang];
+
+const pagePath = (locale: Locale) =>
+  locale === 'en' ? `/${wallpaper.slug}/` : `/${locale}/${wallpaper.slug}/`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <meta name='robots' content='noindex, nofollow' />
+    <meta name='referrer' content='no-referrer' />
+    <title>{`${siteName} - ${text.title}`}</title>
+    <link rel='icon' href={withBase('/favicon.ico')} />
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link
+      rel='stylesheet'
+      href='https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=Quicksand:wght@300..700&display=swap'
+    />
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script is:inline async src='https://plausible.io/js/pa-jmxoFNaiboFMDzAC-fxHd.js'></script>
+    <script>
+      ((window.plausible =
+        window.plausible ||
+        function () {
+          (plausible.q = plausible.q || []).push(arguments);
+        }),
+        (plausible.init =
+          plausible.init ||
+          function (i) {
+            plausible.o = i || {};
+          }));
+      plausible.init();
+    </script>
+  </head>
+  <body class='flex min-h-screen flex-col'>
+    <main class='flex w-full flex-1 justify-center px-6 pt-8 pb-16'>
+      <div class='w-full max-w-lg'>
+        <a href={withBase(localizedRoutes.home[lang])} class='flex items-center justify-center pb-2'>
+          <img
+            src={withBase('/images/waterlili-creation-logo.png')}
+            alt={siteName}
+            class='w-64 md:w-80'
+          />
+        </a>
+
+        <h1 class='font-heading pb-4 text-4xl font-bold'>{text.heading}</h1>
+
+        <p class='pb-4 leading-relaxed'>
+          {text.step1} <span class='font-bold'>{text.step1Bold}</span>
+          {text.step1End}
+          <br />
+          {text.step2} <span class='font-bold'>{text.step2Bold}</span>
+          {text.step2End}
+        </p>
+
+        <p class='text-sm italic opacity-80'>{text.note}</p>
+
+        <a
+          href={withBase(wallpaper.image)}
+          download={wallpaper.downloadName}
+          class='mt-8 flex items-center justify-center gap-4 rounded-full bg-pink px-6 py-4 text-white shadow-md transition hover:-translate-y-0.5 hover:bg-orange'
+        >
+          <Icon name='download' class='size-6 md:size-7' />
+          <span class='font-heading text-2xl font-bold md:text-3xl'>{text.button}</span>
+        </a>
+
+        <nav aria-label='Language' class='mt-10 flex justify-center gap-4 text-sm font-bold'>
+          {
+            locales.map((locale) => (
+              <a
+                href={withBase(pagePath(locale))}
+                class:list={[
+                  'transition hover:text-pink',
+                  locale === lang ? 'text-pink' : 'opacity-60',
+                ]}
+              >
+                {languageLabels[locale]}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </main>
+
+    <footer class='flex justify-center py-4 text-sm'>
+      <p>
+        Made with ♡ by
+        <a href='https://elisedjn.github.io/' target='_blank' class='font-semibold underline'>
+          Elise Djn
+        </a>
+      </p>
+    </footer>
+  </body>
+</html>

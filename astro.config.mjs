@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
+import { wallpaper } from "./src/config/wallpaper.ts";
 
 const site = process.env.SITE ?? "https://waterlili.eu";
 const base = process.env.BASE_PATH ?? "/";
@@ -39,7 +40,8 @@ export default defineConfig({
     "/pt/ericeira": "/pt/workshops/",
     "/pt/santa-cruz": "/pt/workshops/",
   },
-  integrations: [sitemap()],
+  // The newsletter wallpaper pages are secret: keep them out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !page.includes(wallpaper.slug) })],
   markdown: {
     processor: unified({
       rehypePlugins: [openMarkdownLinksInNewTab],

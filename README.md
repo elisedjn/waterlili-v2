@@ -30,6 +30,12 @@ The site is static, so it must be rebuilt after a date passes to hide the worksh
 2. Create `src/content/artworks/<slug>.yaml` (see existing files).
 3. Commit the YAML, `public/artworks/` and `src/config/artwork-images.json`.
 
+## Newsletter wallpaper (secret page)
+
+Pages `/<slug>/` · `/fr/<slug>/` · `/pt/<slug>/`, linked only from the newsletter (`noindex`, not in the sitemap).
+Each month: put the new image in `public/wallpapers/` (delete the old one), then change `slug` and `image` in
+`src/config/wallpaper.ts`. Never link these pages from the rest of the site.
+
 ## Shared components
 
 `Card`, `Tag`, `CtaBanner`, `LinkButton`, `Icon` and `Carousel` (variants `card`, `large`, `fill`, `wide`)

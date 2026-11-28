@@ -1,0 +1,11 @@
+---
+// Secret newsletter wallpaper page: the URL is set in src/config/wallpaper.ts.
+import { wallpaper } from '@config/wallpaper';
+import WallpaperPage from '@layouts/WallpaperPage.astro';
+
+export function getStaticPaths() {
+  return [{ params: { wallpaper: wallpaper.slug } }];
+}
+---
+
+<WallpaperPage lang='fr' />
