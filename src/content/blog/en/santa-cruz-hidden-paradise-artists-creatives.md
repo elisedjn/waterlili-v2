@@ -4,6 +4,7 @@ description: 'Why Santa Cruz, Portugal is an inspiring place to paint, photograp
 date: 2026-06-18
 lang: en
 slug: santa-cruz-hidden-paradise-artists-creatives
+translationKey: santa-cruz-artists
 tags:
   - Santa Cruz
   - Artists

@@ -4,6 +4,7 @@ description: 'Dizes a ti mesma que não és criativa. É provavelmente a frase m
 date: 2026-10-18
 lang: pt
 slug: eu-nao-sou-criativa
+translationKey: not-creative
 tags:
   - Atividades Criativas
 draft: false

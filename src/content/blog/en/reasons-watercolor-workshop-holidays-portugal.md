@@ -4,6 +4,7 @@ description: 'A creative, relaxing and beginner-friendly activity to discover Po
 date: 2026-07-02
 lang: en
 slug: reasons-watercolor-workshop-holidays-portugal
+translationKey: watercolor-workshop-holidays
 tags:
   - Portugal
   - Watercolor

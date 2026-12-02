@@ -4,6 +4,7 @@ description: 'Uma atividade criativa, relaxante e acessível para descobrir Port
 date: 2026-07-02
 lang: pt
 slug: razoes-workshop-aguarela-ferias-portugal
+translationKey: watercolor-workshop-holidays
 tags:
   - Portugal
   - Aguarela

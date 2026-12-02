@@ -4,6 +4,7 @@ description: 'Ideias simples, divertidas e acessíveis para acrescentar um toque
 date: 2026-06-16
 lang: pt
 slug: atividades-criativas-baratas-ericeira
+translationKey: creative-activities-ericeira
 tags:
   - Ericeira
   - Atividades Criativas

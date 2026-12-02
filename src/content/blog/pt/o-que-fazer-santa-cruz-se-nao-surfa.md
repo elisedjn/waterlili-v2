@@ -4,6 +4,7 @@ description: 'Um guia descontraído de Santa Cruz, em Portugal, para quem não s
 date: 2026-07-02
 lang: pt
 slug: o-que-fazer-santa-cruz-se-nao-surfa
+translationKey: santa-cruz-non-surfers
 tags:
   - Santa Cruz
   - Torres Vedras

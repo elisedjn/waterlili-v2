@@ -4,6 +4,7 @@ description: "You tell yourself you're not creative. It's probably the most comm
 date: 2026-10-18
 lang: en
 slug: i-am-not-creative
+translationKey: not-creative
 tags:
   - Creative Activities
 draft: false

@@ -3,7 +3,9 @@ import LinkButton from '@components/LinkButton.astro';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { contactLinks } from '@config/contact';
 import { type Locale } from '@i18n/config';
-import { withBase } from '@i18n/routes';
+import { business } from '@config/business';
+import { localizedRoutes, withBase } from '@i18n/routes';
+import { absoluteUrl, organizationId } from '@utils/schema';
 import { atHomeDetails, sharedText, siteName, workshopContent } from '@i18n/ui';
 import { getBookingHref } from '../utils/booking';
 
@@ -15,6 +17,38 @@ const { lang } = Astro.props;
 const content = workshopContent.atHome[lang];
 const details = atHomeDetails[lang];
 const contactHref = getBookingHref(contactLinks.whatsapp, contactLinks.whatsappMessage);
+const pageUrl = absoluteUrl(localizedRoutes.atHome[lang], Astro.site);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: content.seoTitle,
+    description: content.seoDescription,
+    url: pageUrl,
+    serviceType: 'Private creative workshop',
+    provider: { '@type': 'Organization', '@id': organizationId(Astro.site), name: siteName },
+    areaServed: business.areaServed.map((name) => ({ '@type': 'Place', name })),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: details.offerTitle,
+      itemListElement: details.workshops.map((workshop) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: workshop.name },
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    url: pageUrl,
+    inLanguage: lang,
+    mainEntity: details.faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  },
+];
 ---
 
 <BaseLayout
@@ -22,6 +56,7 @@ const contactHref = getBookingHref(contactLinks.whatsapp, contactLinks.whatsappM
   description={content.seoDescription}
   lang={lang}
   routeKey='atHome'
+  jsonLd={jsonLd}
 >
   <section class='p-5 md:py-12'>
     <div class='mx-auto grid max-w-6xl gap-12'>

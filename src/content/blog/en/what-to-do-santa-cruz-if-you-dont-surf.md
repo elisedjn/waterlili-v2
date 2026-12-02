@@ -4,6 +4,7 @@ description: 'A relaxed guide to Santa Cruz, Portugal for non-surfers: viewpoint
 date: 2026-07-02
 lang: en
 slug: what-to-do-santa-cruz-if-you-dont-surf
+translationKey: santa-cruz-non-surfers
 tags:
   - Santa Cruz
   - Torres Vedras

@@ -191,9 +191,9 @@ export const homeContent: Record<
   }
 > = {
   en: {
-    seoTitle: 'Creative workshops in Ericeira and Santa Cruz, and watercolor prints',
+    seoTitle: 'Watercolor & creative workshops in Ericeira and Santa Cruz, Portugal',
     seoDescription:
-      'Small-group creative workshops in Ericeira, Santa Cruz and at home in Portugal, plus original watercolor prints made by Waterlili Creation.',
+      'Beginner-friendly watercolor and creative workshops in Ericeira and Santa Cruz, Portugal. Small groups, materials included, plus at-home workshops and watercolor prints.',
     eyebrow: 'Watercolour artist between France and Portugal',
     title: 'Bringing colour and creativity back into your everyday life.',
     intro:
@@ -210,9 +210,9 @@ export const homeContent: Record<
       'I’ve always been drawn to creating and crafting. While watercolor is my primary medium today, I still love **the magic of making things with my hands**. \n My mission? To **bring color and joy back into people’s lives** through creativity. That’s why I design warm, accessible workshops for anyone who wants to slow down, experiment, and savor the simple pleasure of making. \n Here, perfection isn’t the goal—it’s all about sharing a **generous, heartfelt creative moment** together.',
   },
   fr: {
-    seoTitle: 'Ateliers créatifs à Ericeira et Santa Cruz, et tirages d’aquarelles',
+    seoTitle: 'Ateliers d’aquarelle et créatifs à Ericeira et Santa Cruz, Portugal',
     seoDescription:
-      'Ateliers créatifs en petit groupe à Ericeira, Santa Cruz et à domicile au Portugal, ainsi que des tirages d’aquarelles originales par Waterlili Creation.',
+      'Ateliers d’aquarelle et ateliers créatifs pour débutants à Ericeira et Santa Cruz, au Portugal. Petits groupes, matériel inclus, ateliers à domicile et tirages d’aquarelles.',
     eyebrow: 'Artiste aquarelliste entre France et Portugal',
     title: 'Remettre de la couleur et de la créativité dans ton quotidien.',
     intro:
@@ -229,10 +229,9 @@ export const homeContent: Record<
       "J'ai toujours été attirée par la création et les activités manuelles. Même si l'aquarelle est aujourd'hui mon médium principal, j'aime toujours **la magie de créer avec mes mains**. \n Ma mission ? **Remettre de la couleur et de la joie dans la vie des gens** grâce à la créativité. C'est pour cela que je crée des ateliers chaleureux et accessibles pour celles et ceux qui veulent ralentir, expérimenter et savourer le simple plaisir de faire. \n Ici, la perfection n'est pas le but : il s'agit de partager ensemble un **moment créatif généreux et sincère**.",
   },
   pt: {
-    seoTitle:
-      'Workshops criativos na Ericeira e em Santa Cruz, e impressões de aguarelas',
+    seoTitle: 'Workshops de aguarela e criativos na Ericeira e em Santa Cruz',
     seoDescription:
-      'Workshops criativos em pequeno grupo na Ericeira, em Santa Cruz e em casa em Portugal, e impressões de aguarelas originais da Waterlili Creation.',
+      'Workshops de aguarela e criativos para principiantes na Ericeira e em Santa Cruz, Portugal. Pequenos grupos, materiais incluídos, workshops em casa e impressões de aguarelas.',
     eyebrow: 'Artista de aguarela entre França e Portugal',
     title: 'Trazer cor e criatividade de volta ao teu dia a dia.',
     intro:
@@ -276,7 +275,7 @@ export const nextWorkshopContent: Record<
   },
   fr: {
     label: 'Prochains ateliers',
-    title: "Ateier d'aquarelle",
+    title: "Atelier d'aquarelle",
     dateLabel: 'Date',
     date: 'Prochaine date à annoncer',
     locationLabel: 'Lieu',
@@ -503,9 +502,9 @@ export const workshopContent: Record<
 > = {
   workshops: {
     en: {
-      seoTitle: 'Creative workshops in Ericeira and Santa Cruz',
+      seoTitle: 'Watercolor workshops in Ericeira and Santa Cruz, Portugal',
       seoDescription:
-        'Relaxed small-group creative workshops in Ericeira and Santa Cruz, Portugal, for travelers, families, groups and locals looking for a hands-on activity by the coast.',
+        'Relaxed small-group watercolor and creative workshops in Ericeira and Santa Cruz, Portugal. No experience needed: a hands-on activity by the coast for travelers, families and locals.',
       eyebrow: 'Workshops',
       title: 'A creative pause by the Atlantic.',
       intro:
@@ -513,9 +512,9 @@ export const workshopContent: Record<
       accent: 'pink',
     },
     fr: {
-      seoTitle: 'Ateliers créatifs à Ericeira et Santa Cruz',
+      seoTitle: 'Ateliers d’aquarelle à Ericeira et Santa Cruz, Portugal',
       seoDescription:
-        "Ateliers créatifs en petit groupe à Ericeira et Santa Cruz, au Portugal, pour voyageurs, familles, groupes et habitants qui cherchent une activité manuelle au bord de l'océan.",
+        "Ateliers d'aquarelle et ateliers créatifs en petit groupe à Ericeira et Santa Cruz, au Portugal. Aucune expérience requise : une activité manuelle au bord de l'océan pour voyageurs, familles et habitants.",
       eyebrow: 'Ateliers',
       title: "Une pause créative au bord de l'Atlantique.",
       intro:
@@ -523,9 +522,9 @@ export const workshopContent: Record<
       accent: 'pink',
     },
     pt: {
-      seoTitle: 'Workshops criativos na Ericeira e em Santa Cruz',
+      seoTitle: 'Workshops de aguarela na Ericeira e em Santa Cruz, Portugal',
       seoDescription:
-        'Workshops criativos em pequeno grupo na Ericeira e em Santa Cruz, em Portugal, para viajantes, famílias, grupos e locais à procura de uma atividade manual junto ao mar.',
+        'Workshops de aguarela e criativos em pequeno grupo na Ericeira e em Santa Cruz, em Portugal. Sem experiência necessária: uma atividade manual junto ao mar para viajantes, famílias e locais.',
       eyebrow: 'Workshops',
       title: 'Uma pausa criativa junto ao Atlântico.',
       intro:

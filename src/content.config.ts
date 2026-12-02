@@ -1,18 +1,19 @@
-import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
-import { z } from "astro/zod";
-import { artworkTagIds } from "./config/artwork-tags";
-import { printFormatIds } from "./config/print-formats";
-import { workshopLocations } from "./config/locations";
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { artworkTagIds } from './config/artwork-tags';
+import { printFormatIds } from './config/print-formats';
+import { workshopLocations } from './config/locations';
 
 const blog = defineCollection({
-  loader: glob({ base: "./src/content/blog", pattern: "**/*.md" }),
+  loader: glob({ base: './src/content/blog', pattern: '**/*.md' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    lang: z.enum(["en", "fr", "pt"]),
+    lang: z.enum(['en', 'fr', 'pt']),
     slug: z.string(),
+    translationKey: z.string().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     image: z.string().optional(),
@@ -20,17 +21,18 @@ const blog = defineCollection({
 });
 
 const workshops = defineCollection({
-  loader: glob({ base: "./src/content/workshops", pattern: "**/*.md" }),
+  loader: glob({ base: './src/content/workshops', pattern: '**/*.md' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    lang: z.enum(["en", "fr", "pt"]),
+    lang: z.enum(['en', 'fr', 'pt']),
     location: z.enum(workshopLocations),
     slug: z.string(),
+    translationKey: z.string().optional(),
     startDate: z.coerce.date().optional(),
     // Last day of a recurring workshop (e.g. "every Sunday"). Without it, the workshop stops showing after startDate.
     endDate: z.coerce.date().optional(),
-    date: z.string().default("Date to be announced"),
+    date: z.string().default('Date to be announced'),
     time: z.string().optional(),
     duration: z.string().optional(),
     durationDetails: z.string().optional(),
@@ -49,7 +51,7 @@ const workshops = defineCollection({
 const localizedText = z.object({ en: z.string(), fr: z.string(), pt: z.string() });
 
 const artworks = defineCollection({
-  loader: glob({ base: "./src/content/artworks", pattern: "*.yaml" }),
+  loader: glob({ base: './src/content/artworks', pattern: '*.yaml' }),
   schema: z.object({
     title: localizedText,
     // Plain description of the picture: image alt text (accessibility) and SEO meta description.

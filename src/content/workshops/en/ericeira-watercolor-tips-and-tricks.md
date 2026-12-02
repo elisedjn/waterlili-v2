@@ -4,6 +4,7 @@ description: 'Unleash your creativity with a watercolor workshop. Explore differ
 lang: en
 location: ericeira
 slug: watercolor-tips-and-tricks-ericeira
+translationKey: ericeira-watercolor-tips
 startDate: 2026-10-18T10:00:00+01:00
 endDate: 2027-04-30
 date: 'Every Sunday'

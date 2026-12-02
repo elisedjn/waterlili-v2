@@ -4,6 +4,7 @@ description: "Tu te dis que tu n'es pas créative. C'est probablement la phrase 
 date: 2026-10-18
 lang: fr
 slug: je-ne-suis-pas-creative
+translationKey: not-creative
 tags:
   - Activités Créatives
 draft: false

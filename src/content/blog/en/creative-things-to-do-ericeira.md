@@ -4,6 +4,7 @@ description: 'Simple, playful and budget-friendly creative activities in Ericeir
 date: 2026-06-16
 lang: en
 slug: creative-things-to-do-ericeira
+translationKey: creative-activities-ericeira
 tags:
   - Ericeira
   - Creative Activities

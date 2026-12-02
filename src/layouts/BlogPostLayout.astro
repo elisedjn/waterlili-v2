@@ -3,7 +3,9 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { type Locale } from '@i18n/config';
 import { localizedRoutes, withBase } from '@i18n/routes';
-import { sharedText, siteName } from '@i18n/ui';
+import { navLabels, sharedText, siteName } from '@i18n/ui';
+import { absoluteUrl, artistRef, breadcrumbSchema, organizationId } from '@utils/schema';
+import { blogPostPath, getTranslationPaths } from '@utils/translations';
 
 interface Props {
   post: CollectionEntry<'blog'>;
@@ -12,17 +14,25 @@ interface Props {
 
 const { post, Content } = Astro.props;
 const lang = post.data.lang as Locale;
-const canonicalPath = `${localizedRoutes.blog[lang]}${post.data.slug}/`;
-const canonicalUrl = new URL(withBase(canonicalPath), Astro.site).toString();
-const imageUrl = post.data.image
-  ? new URL(withBase(post.data.image), Astro.site).toString()
-  : undefined;
+const canonicalPath = blogPostPath(lang, post.data.slug);
+const canonicalUrl = absoluteUrl(canonicalPath, Astro.site);
+const imageUrl = post.data.image ? absoluteUrl(post.data.image, Astro.site) : undefined;
 const dateLabel = post.data.date.toLocaleDateString(lang, {
   month: 'long',
   day: 'numeric',
   year: 'numeric',
 });
-const seoAlternates = { [lang]: canonicalPath };
+const seoAlternates = {
+  ...(await getTranslationPaths('blog', post.data.translationKey)),
+  [lang]: canonicalPath,
+};
+const alternates = { ...localizedRoutes.blog, ...seoAlternates };
+const organization = {
+  '@type': 'Organization',
+  '@id': organizationId(Astro.site),
+  name: siteName,
+  url: absoluteUrl('/', Astro.site),
+};
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -32,17 +42,20 @@ const articleSchema = {
   dateModified: post.data.date.toISOString(),
   inLanguage: lang,
   url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
   image: imageUrl,
   keywords: post.data.tags,
-  author: {
-    '@type': 'Organization',
-    name: siteName,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: siteName,
-  },
+  author: artistRef(Astro.site),
+  publisher: organization,
 };
+const breadcrumbs = breadcrumbSchema(
+  [
+    [navLabels[lang].home, localizedRoutes.home[lang]],
+    [navLabels[lang].blog, localizedRoutes.blog[lang]],
+    [post.data.title, canonicalPath],
+  ],
+  Astro.site,
+);
 ---
 
 <BaseLayout
@@ -52,9 +65,10 @@ const articleSchema = {
   routeKey='blog'
   canonicalPath={canonicalPath}
   seoType='article'
+  alternates={alternates}
   seoAlternates={seoAlternates}
   image={post.data.image}
-  jsonLd={articleSchema}
+  jsonLd={[articleSchema, breadcrumbs]}
 >
   <div class='mx-auto max-w-4xl px-5 pb-6 pt-10'>
     <a

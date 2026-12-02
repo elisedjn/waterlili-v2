@@ -3,8 +3,10 @@ import Carousel from '@components/Carousel.astro';
 import FormatList from '@components/FormatList.astro';
 import OrderContact from '@components/OrderContact.astro';
 import { type Locale } from '@i18n/config';
-import { artworkAlternates, shopPath, withBase } from '@i18n/routes';
-import { sharedText, siteName } from '@i18n/ui';
+import { printFormats } from '@config/print-formats';
+import { artworkAlternates, artworkPath, localizedRoutes, shopPath, withBase } from '@i18n/routes';
+import { navLabels, sharedText, siteName } from '@i18n/ui';
+import { absoluteUrl, artistRef, breadcrumbSchema, organizationId } from '@utils/schema';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import { toCarouselImages, type Artwork } from '@utils/artworks';
 
@@ -17,16 +19,38 @@ const { artwork, lang } = Astro.props;
 const text = sharedText[lang];
 const title = artwork.data.title[lang];
 const alt = artwork.data.alt[lang];
+const pageUrl = absoluteUrl(artworkPath(lang, artwork.slug), Astro.site);
+const prices = artwork.data.formats.map((format) => printFormats[format].price);
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'VisualArtwork',
+  '@type': ['VisualArtwork', 'Product'],
   name: title,
   description: alt,
+  url: pageUrl,
   artMedium: 'Watercolor',
+  artform: 'Print',
   inLanguage: lang,
-  image: new URL(withBase(artwork.images[0].large.src), Astro.site).toString(),
-  creator: { '@type': 'Organization', name: siteName },
+  image: artwork.images.map((image) => absoluteUrl(image.large.src, Astro.site)),
+  creator: artistRef(Astro.site),
+  brand: { '@type': 'Brand', name: siteName },
+  offers: {
+    '@type': 'AggregateOffer',
+    url: pageUrl,
+    priceCurrency: 'EUR',
+    lowPrice: Math.min(...prices),
+    highPrice: Math.max(...prices),
+    offerCount: prices.length,
+    availability: 'https://schema.org/InStock',
+  },
 };
+const breadcrumbs = breadcrumbSchema(
+  [
+    [navLabels[lang].home, localizedRoutes.home[lang]],
+    [navLabels[lang].shop, shopPath(lang)],
+    [title, artworkPath(lang, artwork.slug)],
+  ],
+  Astro.site,
+);
 ---
 
 <BaseLayout
@@ -36,8 +60,7 @@ const jsonLd = {
   routeKey='shop'
   alternates={artworkAlternates(artwork.slug)}
   image={artwork.images[0].large.src}
-  seoType='article'
-  jsonLd={jsonLd}
+  jsonLd={[jsonLd, breadcrumbs]}
 >
   <div class='mx-auto max-w-6xl px-5 pt-8'>
     <a

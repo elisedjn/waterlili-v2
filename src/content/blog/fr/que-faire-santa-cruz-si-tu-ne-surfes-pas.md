@@ -4,6 +4,7 @@ description: "Un guide détendu de Santa Cruz, au Portugal, pour les non-surfeur
 date: 2026-07-02
 lang: fr
 slug: que-faire-santa-cruz-si-tu-ne-surfes-pas
+translationKey: santa-cruz-non-surfers
 tags:
   - Santa Cruz
   - Torres Vedras

@@ -4,6 +4,7 @@ description: 'Une activité créative, relaxante et accessible pour découvrir l
 date: 2026-07-02
 lang: fr
 slug: raisons-atelier-aquarelle-vacances-portugal
+translationKey: watercolor-workshop-holidays
 tags:
   - Portugal
   - Aquarelle

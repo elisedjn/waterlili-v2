@@ -4,8 +4,10 @@ description: 'Cette année, offre des cartes et des étiquettes que tu as peinte
 lang: fr
 location: santa-cruz
 slug: aquarelle-noel-santa-cruz
-startDate: 2026-11-13T19:00:00+00:00
-date: 'Vendredis 20/11, 27/11 & 06/12'
+translationKey: santa-cruz-christmas-watercolor
+startDate: 2026-11-20T19:00:00+00:00
+endDate: 2026-12-04
+date: 'Vendredis 20/11, 27/11 & 04/12'
 time: '19h à 21h30'
 duration: '2h30'
 durationDetails: 'Tous niveaux'

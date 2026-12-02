@@ -4,6 +4,7 @@ description: "Pourquoi Santa Cruz est un refuge inspirant pour peindre, photogra
 date: 2026-06-18
 lang: fr
 slug: santa-cruz-paradis-artistes-creatifs
+translationKey: santa-cruz-artists
 tags:
   - Santa Cruz
   - Artistes

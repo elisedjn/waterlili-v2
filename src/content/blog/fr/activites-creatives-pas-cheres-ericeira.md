@@ -4,6 +4,7 @@ description: "Des idées simples, ludiques et accessibles pour ajouter une touch
 date: 2026-06-16
 lang: fr
 slug: activites-creatives-pas-cheres-ericeira
+translationKey: creative-activities-ericeira
 tags:
   - Ericeira
   - Activités Créatives

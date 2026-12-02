@@ -14,6 +14,8 @@ import {
   newsletterSignupContent,
 } from '@i18n/ui';
 import LinkButton from '@components/LinkButton.astro';
+import { getWorkshopPath } from '@i18n/workshops';
+import { absoluteUrl } from '@utils/schema';
 
 interface Props {
   lang: Locale;
@@ -33,6 +35,19 @@ const workshopEntries = (
     (a.data.startDate?.getTime() ?? Infinity) -
       (b.data.startDate?.getTime() ?? Infinity) || a.data.order - b.data.order,
 );
+
+// Lets search engines and AI assistants see every current workshop from the listing page.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: content.seoTitle,
+  itemListElement: workshopEntries.map((workshop, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: workshop.data.title,
+    url: absoluteUrl(getWorkshopPath(lang, workshop.data.slug), Astro.site),
+  })),
+};
 
 const returningWorkshopSlugs: Record<Locale, string[]> = {
   en: ['watercolor-tips-and-tricks-ericeira', 'watercolor-at-anima-santa-cruz'],
@@ -56,6 +71,7 @@ const returningWorkshops = (
   description={content.seoDescription}
   lang={lang}
   routeKey='workshops'
+  jsonLd={jsonLd}
 >
   <section
     class:list={[

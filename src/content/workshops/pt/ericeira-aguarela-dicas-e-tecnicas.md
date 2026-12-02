@@ -4,6 +4,7 @@ description: 'Liberte a sua criatividade com um workshop de aguarela. Explore di
 lang: pt
 location: ericeira
 slug: aguarela-dicas-e-tecnicas-ericeira
+translationKey: ericeira-watercolor-tips
 startDate: 2026-10-18T10:00:00+01:00
 endDate: 2027-04-30
 date: 'Todos os domingos'

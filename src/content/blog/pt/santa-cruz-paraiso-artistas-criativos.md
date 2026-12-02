@@ -4,6 +4,7 @@ description: 'Porque Santa Cruz, em Portugal, é um lugar inspirador para pintar
 date: 2026-06-18
 lang: pt
 slug: santa-cruz-paraiso-artistas-criativos
+translationKey: santa-cruz-artists
 tags:
   - Santa Cruz
   - Artistas

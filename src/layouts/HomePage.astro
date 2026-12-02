@@ -41,6 +41,11 @@ const blogCtaText = {
   fr: 'Lire le carnet créatif',
   pt: 'Ler o diário criativo',
 }[lang];
+const founderAlt = {
+  en: 'WaterLili, watercolor artist, leading a watercolor workshop in Portugal',
+  fr: 'WaterLili, artiste aquarelliste, animant un atelier d’aquarelle au Portugal',
+  pt: 'WaterLili, artista de aguarela, a orientar um workshop de aguarela em Portugal',
+}[lang];
 const aboutParagraphs = content.aboutText.split('\n').map((paragraph) => {
   return paragraph.split(/(\*\*.+?\*\*)/g).map((part) => {
     const isBold = part.startsWith('**') && part.endsWith('**');
@@ -179,7 +184,7 @@ const aboutParagraphs = content.aboutText.split('\n').map((paragraph) => {
     </div>
   </section>
 
-  <section class='py-4 bg-pink'>
+  <section id='about' class='py-4 bg-pink'>
     <div
       class='mx-auto max-w-6xl grid items-center gap-8 p-8 md:grid-cols-[14rem_1fr] md:p-10'
     >
@@ -187,7 +192,7 @@ const aboutParagraphs = content.aboutText.split('\n').map((paragraph) => {
         src={withBase(
           '/images/waterlili-creation-founder-watercolor-workshop-portugal.jpg',
         )}
-        alt='Waterlili Creation artist leading a watercolor workshop'
+        alt={founderAlt}
         width='700'
         height='700'
         loading='lazy'
@@ -201,7 +206,7 @@ const aboutParagraphs = content.aboutText.split('\n').map((paragraph) => {
         <h2
           class='mt-3 font-heading text-5xl font-bold leading-none text-white md:text-6xl'
         >
-          Waterlili
+          WaterLili
         </h2>
         <div class='mt-4 space-y-3 text-white'>
           {
