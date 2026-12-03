@@ -253,44 +253,40 @@ export const nextWorkshopContent: Record<
   Locale,
   {
     label: string;
-    title: string;
-    dateLabel: string;
-    date: string;
-    locationLabel: string;
-    location: string;
     description: string;
     cta: string;
+    /** Home page card of a location without any planned workshop. */
+    noWorkshop: (inLocation: string) => string;
+    notifyCta: string;
+    notifyMessage: (inLocation: string) => string;
   }
 > = {
   en: {
     label: 'Next workshops',
-    title: 'Watercolor Workshop',
-    dateLabel: 'Date',
-    date: 'Next date to be announced',
-    locationLabel: 'Location',
-    location: 'Ericeira or Santa Cruz',
+    noWorkshop: (inLocation) => `No workshop planned ${inLocation} right now.`,
+    notifyCta: 'Keep me posted',
+    notifyMessage: (inLocation) =>
+      `Hello, I would like to hear about the next workshops ${inLocation}!`,
     description:
       'No need to know how to draw. Come and play with colour, follow along at your own pace, and leave with something you made yourself.',
     cta: 'Workshop details',
   },
   fr: {
     label: 'Prochains ateliers',
-    title: "Atelier d'aquarelle",
-    dateLabel: 'Date',
-    date: 'Prochaine date à annoncer',
-    locationLabel: 'Lieu',
-    location: 'Ericeira ou Santa Cruz',
+    noWorkshop: (inLocation) => `Aucun atelier prévu ${inLocation} pour le moment.`,
+    notifyCta: 'Me tenir au courant',
+    notifyMessage: (inLocation) =>
+      `Bonjour, j'aimerais être tenu·e au courant des prochains ateliers ${inLocation} !`,
     description:
       'Libérez votre créativité avec un atelier aquarelle. Explorez différentes techniques et créez votre propre œuvre à emporter.',
     cta: 'Demander la prochaine date',
   },
   pt: {
     label: 'Próximos workshops',
-    title: 'Workshop de aguarela',
-    dateLabel: 'Data',
-    date: 'Próxima data a anunciar',
-    locationLabel: 'Local',
-    location: 'Ericeira ou Santa Cruz',
+    noWorkshop: (inLocation) => `Nenhum workshop agendado ${inLocation} de momento.`,
+    notifyCta: 'Avise-me',
+    notifyMessage: (inLocation) =>
+      `Olá, gostaria de receber novidades sobre os próximos workshops ${inLocation}!`,
     description:
       'Liberte a sua criatividade com um workshop de aguarela. Explore diferentes técnicas e crie a sua própria obra para levar para casa.',
     cta: 'Perguntar a próxima data',
